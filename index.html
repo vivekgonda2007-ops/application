@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application &amp; Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- jQuery 3.7.1 CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="site-header">
+            <div class="header-badge">Academic Session 2026–27</div>
+            <h1>Online Application &amp; Registration Portal</h1>
+            <p class="subtitle">Complete the registration form below. Upon successful submission, your formatted application summary will be displayed for review and printing.</p>
+        </header>
+
+        <main class="container">
+            <!-- Server / Network Error Banner (hidden by default) -->
+            <div id="serverAlert" class="alert alert-error" role="alert" style="display: none;">
+                <strong>Submission Error:</strong> <span id="serverAlertMessage"></span>
+            </div>
+
+            <!-- Application Form Card -->
+            <section id="formSection" class="card">
+                <div class="card-header">
+                    <h2>Applicant Registration Form</h2>
+                    <span class="required-note"><span class="req">*</span> Indicates required fields</span>
+                </div>
+
+                <form id="registrationForm" action="submit.php" method="POST" novalidate>
+                    <!-- Section 1: Personal Information -->
+                    <fieldset class="form-section">
+                        <legend>1. Personal Information</legend>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name <span class="req">*</span></label>
+                                <input type="text" id="fullName" name="full_name" placeholder="e.g., Aarav Sharma" maxlength="100" required>
+                                <span class="error-msg" id="err-fullName"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="req">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="e.g., aarav@example.com" maxlength="120" required>
+                                <span class="error-msg" id="err-email"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="req">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="15" required>
+                                <span class="error-msg" id="err-phone"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dob">Date of Birth <span class="req">*</span></label>
+                                <input type="date" id="dob" name="dob" required>
+                                <span class="error-msg" id="err-dob"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="group-label">Gender <span class="req">*</span></label>
+                            <div class="radio-group">
+                                <label class="choice-pill"><input type="radio" name="gender" value="Male" required> <span>Male</span></label>
+                                <label class="choice-pill"><input type="radio" name="gender" value="Female"> <span>Female</span></label>
+                                <label class="choice-pill"><input type="radio" name="gender" value="Non-binary"> <span>Non-binary</span></label>
+                                <label class="choice-pill"><input type="radio" name="gender" value="Prefer not to say"> <span>Prefer not to say</span></label>
+                            </div>
+                            <span class="error-msg" id="err-gender"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Section 2: Academic & Program Details -->
+                    <fieldset class="form-section">
+                        <legend>2. Academic &amp; Program Details</legend>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="program">Program / Course <span class="req">*</span></label>
+                                <select id="program" name="program" required>
+                                    <option value="">-- Select a Program --</option>
+                                    <option value="B.Tech in Computer Science & Engineering">B.Tech in Computer Science &amp; Engineering</option>
+                                    <option value="B.Tech in AI & Data Science">B.Tech in AI &amp; Data Science</option>
+                                    <option value="Master of Computer Applications (MCA)">Master of Computer Applications (MCA)</option>
+                                    <option value="M.Sc. in Cloud & Distributed Systems">M.Sc. in Cloud &amp; Distributed Systems</option>
+                                    <option value="Post Graduate Certificate in Full-Stack Web Dev">Post Graduate Certificate in Full-Stack Web Dev</option>
+                                </select>
+                                <span class="error-msg" id="err-program"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="qualification">Highest Qualification <span class="req">*</span></label>
+                                <select id="qualification" name="qualification" required>
+                                    <option value="">-- Select Qualification --</option>
+                                    <option value="High School / 12th Grade">High School / 12th Grade</option>
+                                    <option value="Diploma in Engineering">Diploma in Engineering</option>
+                                    <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                    <option value="Master's Degree">Master's Degree</option>
+                                </select>
+                                <span class="error-msg" id="err-qualification"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="score">Percentage / CGPA <span class="req">*</span></label>
+                                <input type="text" id="score" name="score" placeholder="e.g., 88.5% or 8.9 CGPA" maxlength="20" required>
+                                <span class="error-msg" id="err-score"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="group-label">Study Mode <span class="req">*</span></label>
+                                <div class="radio-group compact">
+                                    <label class="choice-pill"><input type="radio" name="study_mode" value="Full-Time On-Campus" required> <span>On-Campus</span></label>
+                                    <label class="choice-pill"><input type="radio" name="study_mode" value="Hybrid"> <span>Hybrid</span></label>
+                                    <label class="choice-pill"><input type="radio" name="study_mode" value="Online"> <span>Online</span></label>
+                                </div>
+                                <span class="error-msg" id="err-studyMode"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="group-label">Technical Skills / Areas of Interest <span class="hint">(Optional — selected: <span id="skillCount">0</span>)</span></label>
+                            <div class="checkbox-group">
+                                <label class="choice-pill"><input type="checkbox" name="skills[]" value="HTML5 & CSS3"> <span>HTML5 &amp; CSS3</span></label>
+                                <label class="choice-pill"><input type="checkbox" name="skills[]" value="JavaScript & jQuery"> <span>JavaScript &amp; jQuery</span></label>
+                                <label class="choice-pill"><input type="checkbox" name="skills[]" value="PHP & MySQL"> <span>PHP &amp; MySQL</span></label>
+                                <label class="choice-pill"><input type="checkbox" name="skills[]" value="Python"> <span>Python</span></label>
+                                <label class="choice-pill"><input type="checkbox" name="skills[]" value="Cloud Computing"> <span>Cloud Computing</span></label>
+                                <label class="choice-pill"><input type="checkbox" name="skills[]" value="UI/UX Design"> <span>UI/UX Design</span></label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Section 3: Contact Address & Statement -->
+                    <fieldset class="form-section">
+                        <legend>3. Address &amp; Statement of Purpose</legend>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="city">City <span class="req">*</span></label>
+                                <input type="text" id="city" name="city" placeholder="e.g., Bengaluru" maxlength="60" required>
+                                <span class="error-msg" id="err-city"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="state">State / Province <span class="req">*</span></label>
+                                <input type="text" id="state" name="state" placeholder="e.g., Karnataka" maxlength="60" required>
+                                <span class="error-msg" id="err-state"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="address">Full Mailing Address <span class="req">*</span></label>
+                            <textarea id="address" name="address" rows="2" placeholder="House/Flat No., Street, Landmark, PIN/ZIP Code" maxlength="300" required></textarea>
+                            <span class="error-msg" id="err-address"></span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <div class="label-row">
+                                <label for="statement">Statement of Purpose <span class="hint">(Optional)</span></label>
+                                <span class="char-counter"><span id="charCount">0</span> / 400 characters</span>
+                            </div>
+                            <textarea id="statement" name="statement" rows="3" placeholder="Briefly describe your motivation and goals for joining this program..." maxlength="400"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Declaration -->
+                    <div class="declaration-box">
+                        <label class="declaration-label">
+                            <input type="checkbox" id="declaration" name="declaration" value="Agreed" required>
+                            <span>I hereby declare that all information provided in this application is accurate and complete to the best of my knowledge. <span class="req">*</span></span>
+                        </label>
+                        <span class="error-msg" id="err-declaration"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" id="resetBtn" class="btn btn-secondary">Clear Form</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary">
+                            <span class="btn-text">Submit Application</span>
+                            <span class="btn-spinner" style="display: none;">Submitting...</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Formatted Confirmation Output Card (Populated via PHP + jQuery on success) -->
+            <section id="resultSection" class="card result-card" style="display: none;" aria-live="polite">
+                <div class="success-banner">
+                    <div class="success-icon" aria-hidden="true">&#10003;</div>
+                    <div>
+                        <h2>Application Submitted Successfully!</h2>
+                        <p>Your registration has been processed and formatted below.</p>
+                    </div>
+                </div>
+
+                <div class="meta-bar">
+                    <div class="meta-item">
+                        <span class="meta-label">Application ID</span>
+                        <strong id="out-appId" class="meta-value highlight">-</strong>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Submission Date &amp; Time</span>
+                        <strong id="out-submittedAt" class="meta-value">-</strong>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Status</span>
+                        <span class="status-badge">Confirmed</span>
+                    </div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>Applicant Summary</h3>
+                    <div class="summary-grid" id="summaryGrid">
+                        <!-- Dynamically populated by jQuery from PHP JSON response -->
+                    </div>
+                </div>
+
+                <div class="result-actions no-print">
+                    <button type="button" id="printBtn" class="btn btn-secondary">Print / Save as PDF</button>
+                    <button type="button" id="newApplicationBtn" class="btn btn-primary">Submit Another Application</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer no-print">
+            <p>Built with HTML5, CSS3, JavaScript, jQuery &amp; PHP &bull; Online Registration System</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
