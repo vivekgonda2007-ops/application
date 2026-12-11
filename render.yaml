@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: online-registration-app
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
